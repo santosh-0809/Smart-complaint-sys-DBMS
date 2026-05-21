@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Complaint</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="main">
+        <div class="section">
+          <h2>Add Complaint</h2>
+
+          <input type="text" id="title" placeholder="Complaint Title" />
+
+          <select id="department">
+            <option>Computer Engineering</option>
+
+            <option>Mechanical Engineering</option>
+
+            <option>Civil Engineering</option>
+
+            <option>Electrical Engineering</option>
+          </select>
+
+          <textarea
+            id="description"
+            placeholder="Complaint Description"
+          ></textarea>
+
+          <button onclick="addComplaint()">Submit Complaint</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
