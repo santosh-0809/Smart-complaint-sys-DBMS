@@ -1,0 +1,45 @@
+# Node modules
+node_modules/
+
+# Environment files
+.env
+
+# VS Code settings
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Package lock files
+package-lock.json
+yarn.lock
+
+# Build folders
+dist/
+build/
+
+# Local database files
+*.sqlite
+*.db
+
+# Python cache (if using Flask/Python later)
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+env/
+
+# Temporary files
+temp/
+tmp/
+
+# Live Server settings
+.history/
+
+# OS generated files
+desktop.ini
