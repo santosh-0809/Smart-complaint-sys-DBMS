@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | SRIET Campus Complaint Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="site-header">
+        <div class="site-header-inner">
+
+            <a href="{{ url_for('home') }}" class="brand">
+                <img src="{{ url_for('static', filename='images/student-logo.png') }}"
+                     alt="SRIET Logo"
+                     class="brand-logo">
+
+                <div class="brand-text">
+                    <span class="brand-name">SRIET Shiroda Goa</span>
+                    <span class="brand-sub">Campus Complaint Portal</span>
+                </div>
+            </a>
+
+            <nav class="header-nav">
+                <a href="{{ url_for('admin') }}" class="header-link active">Dashboard</a>
+                <a href="{{ url_for('logout') }}" class="header-link">Logout</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="dashboard-main">
+
+        <section class="dashboard-heading">
+            <div>
+                <span class="eyebrow">Administrator Console</span>
+                <h1>Complaint Management</h1>
+                <p>Welcome, {{ session.get('name', 'Admin') }}! Review complaints submitted by students and manage their status.</p>
+            </div>
+        </section>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Complaints</span>
+                <h2 id="adminTotalComplaints">{{ total_complaints }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Pending</span>
+                <h2 id="adminPendingComplaints">{{ pending_complaints }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>In Progress</span>
+                <h2 id="adminProgressComplaints">{{ progress_complaints }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Resolved</span>
+                <h2 id="adminResolvedComplaints">{{ resolved_complaints }}</h2>
+            </div>
+
+        </section>
+
+
+        <section class="complaints-section">
+
+            <div class="section-heading-row">
+                <div>
+                    <h2>All Student Complaints</h2>
+                    <p>View complaints and update their status.</p>
+                </div>
+            </div>
+
+
+            <div class="filter-section">
+
+                <form method="GET" action="{{ url_for('admin') }}">
+
+                    <label for="adminDepartmentFilter">Filter by Department:</label>
+
+                    <select id="adminDepartmentFilter"
+                            name="department"
+                            onchange="this.form.submit()">
+
+                        <option value="All"
+                            {% if selected_department == 'All' %}selected{% endif %}>
+                            All Departments
+                        </option>
+
+                        <option value="Computer Engineering"
+                            {% if selected_department == 'Computer Engineering' %}selected{% endif %}>
+                            Computer Engineering
+                        </option>
+
+                        <option value="Mechanical Engineering"
+                            {% if selected_department == 'Mechanical Engineering' %}selected{% endif %}>
+                            Mechanical Engineering
+                        </option>
+
+                        <option value="Civil Engineering"
+                            {% if selected_department == 'Civil Engineering' %}selected{% endif %}>
+                            Civil Engineering
+                        </option>
+
+                        <option value="Electrical Engineering"
+                            {% if selected_department == 'Electrical Engineering' %}selected{% endif %}>
+                            Electrical Engineering
+                        </option>
+
+                        <option value="IT Engineering"
+                            {% if selected_department == 'IT Engineering' %}selected{% endif %}>
+                            IT Engineering
+                        </option>
+
+                    </select>
+
+                </form>
+
+            </div>
+
+
+            <div id="adminComplaintsList" class="complaints-list">
+
+                {% if complaints %}
+
+                    {% for complaint in complaints %}
+
+                    <div class="complaint-card">
+
+                        <div class="complaint-card-header">
+                            <h3>{{ complaint.title }}</h3>
+
+                            <span class="status-badge">
+                                {{ complaint.status }}
+                            </span>
+                        </div>
+
+                        <p><strong>Ticket ID:</strong> {{ complaint.ticket_id }}</p>
+
+                        <p><strong>Student:</strong> {{ complaint.student_name }}</p>
+
+                        <p><strong>Email:</strong> {{ complaint.student_email }}</p>
+
+                        <p><strong>Department:</strong> {{ complaint.department }}</p>
+
+                        <p><strong>Category:</strong> {{ complaint.category }}</p>
+
+                        <p><strong>Description:</strong> {{ complaint.description }}</p>
+
+                        <small>
+                            Submitted on:
+                            {{ complaint.created_at.strftime('%d-%m-%Y %H:%M') if complaint.created_at else 'N/A' }}
+                        </small>
+
+
+                        <form method="POST"
+                              action="{{ url_for('admin_update_status', complaint_id=complaint.id) }}">
+
+                            <div class="form-group">
+
+                                <label for="status{{ complaint.id }}">
+                                    Update Complaint Status
+                                </label>
+
+                                <select id="status{{ complaint.id }}" name="status" required>
+
+                                    <option value="Pending"
+                                        {% if complaint.status == 'Pending' %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="In Progress"
+                                        {% if complaint.status == 'In Progress' %}selected{% endif %}>
+                                        In Progress
+                                    </option>
+
+                                    <option value="Resolved"
+                                        {% if complaint.status == 'Resolved' %}selected{% endif %}>
+                                        Resolved
+                                    </option>
+
+                                    <option value="Rejected"
+                                        {% if complaint.status == 'Rejected' %}selected{% endif %}>
+                                        Rejected
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                Update Status
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-state">
+                        <h3>No complaints found</h3>
+                        <p>Student complaints will appear here.</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>SRIET Shiroda Goa — Smart Campus Complaint Management System</span>
+        </div>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

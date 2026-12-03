@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit Complaint | SRIET Campus Complaint Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="site-header">
+        <div class="site-header-inner">
+
+            <a href="{{ url_for('home') }}" class="brand">
+                <img src="{{ url_for('static', filename='images/student-logo.png') }}"
+                     alt="SRIET Logo"
+                     class="brand-logo">
+
+                <div class="brand-text">
+                    <span class="brand-name">SRIET Shiroda Goa</span>
+                    <span class="brand-sub">Campus Complaint Portal</span>
+                </div>
+            </a>
+
+            <nav class="header-nav">
+                <a href="{{ url_for('dashboard') }}" class="header-link">Dashboard</a>
+                <a href="{{ url_for('complaint') }}" class="header-link active">Submit Complaint</a>
+                <a href="{{ url_for('logout') }}" class="header-link">Logout</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="dashboard-main">
+
+        <section class="dashboard-heading">
+            <div>
+                <span class="eyebrow">Student Portal</span>
+                <h1>Submit a Complaint</h1>
+                <p>Provide the details below to report a campus-related issue.</p>
+            </div>
+        </section>
+
+
+        <section class="complaint-form-section">
+
+            <div class="complaint-form-card">
+
+                <h2>Complaint Details</h2>
+
+                <p class="form-description">
+                    Please provide accurate information so the concerned
+                    department can resolve your issue.
+                </p>
+
+
+                <form id="complaintForm"
+                      action="{{ url_for('complaint') }}"
+                      method="POST">
+
+                    <div class="form-group">
+                        <label for="complaintTitle">Complaint Title</label>
+
+                        <input
+                            type="text"
+                            id="complaintTitle"
+                            name="title"
+                            placeholder="Enter complaint title"
+                            maxlength="200"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+
+                        <select id="department" name="department" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Engineering">Computer Engineering</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="IT Engineering">IT Engineering</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="complaintCategory">Complaint Category</label>
+
+                        <select id="complaintCategory" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Classroom">Classroom</option>
+                            <option value="Laboratory">Laboratory</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Water Supply">Water Supply</option>
+                            <option value="Cleanliness">Cleanliness</option>
+                            <option value="Infrastructure">Infrastructure</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="complaintDescription">Description</label>
+
+                        <textarea
+                            id="complaintDescription"
+                            name="description"
+                            rows="5"
+                            placeholder="Describe your complaint in detail..."
+                            required
+                        ></textarea>
+                    </div>
+
+
+                    <div class="form-alert" id="complaintAlert">
+
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% for category, message in messages %}
+                                <p class="{{ category }}">{{ message }}</p>
+                            {% endfor %}
+                        {% endwith %}
+
+                    </div>
+
+
+                    <div class="form-actions">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="btn btn-primary">
+                            Submit Complaint
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>SRIET Shiroda Goa — Smart Campus Complaint Management System</span>
+        </div>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

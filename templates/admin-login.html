@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | SRIET Campus Complaint Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <header class="site-header">
+        <div class="site-header-inner">
+
+            <a href="{{ url_for('home') }}" class="brand">
+                <img src="{{ url_for('static', filename='images/student-logo.png') }}"
+                     alt="SRIET Logo"
+                     class="brand-logo">
+
+                <div class="brand-text">
+                    <span class="brand-name">SRIET Shiroda Goa</span>
+                    <span class="brand-sub">Campus Complaint Portal</span>
+                </div>
+            </a>
+
+            <nav class="header-nav">
+                <a href="{{ url_for('home') }}" class="header-link">Home</a>
+                <a href="{{ url_for('login') }}" class="header-link">User Login</a>
+                <a href="{{ url_for('signup') }}" class="header-link">User Signup</a>
+                <a href="{{ url_for('admin_login') }}" class="header-link active">Admin Login</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="auth-main">
+
+        <div class="auth-card">
+
+            <div class="auth-heading">
+                <span class="eyebrow">Administrator Portal</span>
+
+                <h1>Admin Login</h1>
+
+                <p>Sign in to manage and review campus complaints.</p>
+            </div>
+
+
+            <form id="adminLoginForm"
+                  action="{{ url_for('admin_login') }}"
+                  method="POST">
+
+                <div class="form-group">
+                    <label for="adminLoginEmail">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="adminLoginEmail"
+                        name="email"
+                        placeholder="Enter admin email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="adminLoginPassword">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="adminLoginPassword"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('adminLoginPassword', this)">
+                            Show
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <div class="form-alert" id="adminLoginAlert">
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% for category, message in messages %}
+                            <p class="{{ category }}">{{ message }}</p>
+                        {% endfor %}
+                    {% endwith %}
+
+                </div>
+
+
+                <button type="submit" class="btn btn-primary auth-button">
+                    Login as Admin
+                </button>
+
+            </form>
+
+
+            <div class="auth-footer">
+                <p>Don't have an admin account?
+                    <a href="{{ url_for('admin_signup') }}">Create Admin Account</a>
+                </p>
+
+                <p>
+                    <a href="{{ url_for('home') }}">← Back to Home</a>
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>SRIET Shiroda Goa — Smart Campus Complaint Management System</span>
+        </div>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

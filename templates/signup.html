@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Signup | SRIET Campus Complaint Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <header class="site-header">
+        <div class="site-header-inner">
+
+            <a href="{{ url_for('home') }}" class="brand">
+                <img src="{{ url_for('static', filename='images/student-logo.png') }}"
+                     alt="SRIET Logo"
+                     class="brand-logo">
+
+                <div class="brand-text">
+                    <span class="brand-name">SRIET Shiroda Goa</span>
+                    <span class="brand-sub">Campus Complaint Portal</span>
+                </div>
+            </a>
+
+            <nav class="header-nav">
+                <a href="{{ url_for('home') }}" class="header-link">Home</a>
+                <a href="{{ url_for('login') }}" class="header-link">User Login</a>
+                <a href="{{ url_for('signup') }}" class="header-link active">User Signup</a>
+                <a href="{{ url_for('admin_login') }}" class="header-link">Admin Login</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="auth-main">
+
+        <div class="auth-card">
+
+            <div class="auth-heading">
+                <span class="eyebrow">Student Portal</span>
+
+                <h1>Create Account</h1>
+
+                <p>Register to access the campus complaint management system.</p>
+            </div>
+
+
+            <form id="signupForm"
+                  action="{{ url_for('signup') }}"
+                  method="POST">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('password', this)">
+                            Show
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <div class="form-alert" id="signupAlert">
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% for category, message in messages %}
+                            <p class="{{ category }}">{{ message }}</p>
+                        {% endfor %}
+                    {% endwith %}
+
+                </div>
+
+
+                <button type="submit" class="btn btn-primary auth-button">
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <div class="auth-footer">
+                <p>Already have an account?
+                    <a href="{{ url_for('login') }}">Login Here</a>
+                </p>
+
+                <p>
+                    <a href="{{ url_for('home') }}">← Back to Home</a>
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <span>SRIET Shiroda Goa — Smart Campus Complaint Management System</span>
+        </div>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

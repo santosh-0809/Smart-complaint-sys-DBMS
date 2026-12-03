@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Campus Complaint System | SRIET Shiroda Goa</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <div class="site-header-inner">
+
+            <a href="{{ url_for('home') }}" class="brand">
+
+                <img src="{{ url_for('static', filename='images/student-logo.png') }}"
+                     alt="SRIET Logo"
+                     class="brand-logo">
+
+                <div class="brand-text">
+                    <span class="brand-name">SRIET Shiroda Goa</span>
+                    <span class="brand-sub">Campus Complaint Portal</span>
+                </div>
+
+            </a>
+
+            <nav class="header-nav">
+
+                <a href="{{ url_for('home') }}" class="header-link active">Home</a>
+
+                <a href="{{ url_for('login') }}" class="header-link">User Login</a>
+
+                <a href="{{ url_for('signup') }}" class="header-link">User Signup</a>
+
+                <span class="header-divider"></span>
+
+                <a href="{{ url_for('admin_login') }}" class="header-link">Admin Login</a>
+
+                <a href="{{ url_for('admin_signup') }}" class="btn btn-primary btn-sm">
+                    Admin Signup
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="home-main">
+
+        <!-- HERO SECTION -->
+        <section class="hero-grid">
+
+            <div class="hero-copy">
+
+                <span class="eyebrow">SRIET Campus Grievance Cell</span>
+
+                <h1>Smart Campus Complaint Management System</h1>
+
+                <p class="hero-lead">
+                    A centralized portal for students to submit department-specific
+                    campus complaints and track resolution progress transparently
+                    from submission to closure.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">
+                        Get Started →
+                    </a>
+
+                    <a href="{{ url_for('signup') }}" class="btn btn-secondary">
+                        Create Student Account
+                    </a>
+
+                </div>
+
+
+                <!-- HIGHLIGHTS -->
+                <div class="hero-highlights">
+
+                    <div class="highlight-item">
+
+                        <strong>Direct Routing</strong>
+
+                        <span>
+                            Assign issues directly to the relevant engineering department.
+                        </span>
+
+                    </div>
+
+
+                    <div class="highlight-item">
+
+                        <strong>Live Status Tracking</strong>
+
+                        <span>
+                            Monitor Pending, In Progress, Resolved and Rejected updates.
+                        </span>
+
+                    </div>
+
+
+                    <div class="highlight-item">
+
+                        <strong>Unique Ticket IDs</strong>
+
+                        <span>
+                            Every submission receives a trackable reference number.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PORTAL ACCESS CARD -->
+            <aside class="portal-card">
+
+                <div class="portal-card-header">
+
+                    <h2>Select Portal Access</h2>
+
+                    <p>
+                        Sign in with your student or administrator credentials.
+                    </p>
+
+                </div>
+
+
+                <div class="portal-options">
+
+                    <!-- STUDENT PORTAL -->
+                    <a href="{{ url_for('login') }}" class="portal-option">
+
+                        <div class="portal-option-main">
+
+                            <div class="portal-icon">👨‍🎓</div>
+
+                            <div>
+
+                                <h3>Student Portal</h3>
+
+                                <p>
+                                    Submit new complaints and track existing tickets
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <span>›</span>
+
+                    </a>
+
+
+                    <!-- ADMIN PORTAL -->
+                    <a href="{{ url_for('admin_login') }}" class="portal-option">
+
+                        <div class="portal-option-main">
+
+                            <div class="portal-icon">🛡️</div>
+
+                            <div>
+
+                                <h3>Administrator Console</h3>
+
+                                <p>
+                                    Review campus complaints and update ticket statuses
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <span>›</span>
+
+                    </a>
+
+                </div>
+
+
+                <div class="portal-option-links">
+
+                    <span>New to the portal?</span>
+
+                    <div>
+
+                        <a href="{{ url_for('signup') }}">Student Signup</a>
+                        ·
+                        <a href="{{ url_for('admin_signup') }}">Admin Signup</a>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- HOW IT WORKS SECTION -->
+        <section class="home-section">
+
+            <h2 class="section-heading">
+                How Complaint Resolution Works
+            </h2>
+
+
+            <div class="steps-grid">
+
+                <!-- STEP 1 -->
+                <div class="step-card">
+
+                    <span class="step-num">1</span>
+
+                    <h3>Register & Submit</h3>
+
+                    <p>
+                        Log in to your student account, choose the responsible
+                        engineering department, and describe the campus issue clearly.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 2 -->
+                <div class="step-card">
+
+                    <span class="step-num">2</span>
+
+                    <h3>Department Review</h3>
+
+                    <p>
+                        Campus administrators review incoming tickets, filter by
+                        department, and move actionable items to In Progress.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 3 -->
+                <div class="step-card">
+
+                    <span class="step-num">3</span>
+
+                    <h3>Track Until Resolved</h3>
+
+                    <p>
+                        Check your dashboard anytime to view status updates as
+                        complaints are resolved or closed.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUPPORTED DEPARTMENTS -->
+            <div class="dept-strip">
+
+                <span class="dept-strip-label">
+                    Supported Departments
+                </span>
+
+                <div class="dept-pills">
+
+                    <span class="dept-pill">Computer Engineering</span>
+
+                    <span class="dept-pill">Mechanical Engineering</span>
+
+                    <span class="dept-pill">Civil Engineering</span>
+
+                    <span class="dept-pill">Electrical Engineering</span>
+
+                    <span class="dept-pill">IT Engineering</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="site-footer-inner">
+
+            <span>
+                SRIET Shiroda Goa — Smart Campus Complaint Management System
+            </span>
+
+            <span>
+
+                <a href="{{ url_for('login') }}">Student Login</a>
+                ·
+                <a href="{{ url_for('admin_login') }}">Admin Login</a>
+
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
